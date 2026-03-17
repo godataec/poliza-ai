@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     # Encryption
     ENCRYPTION_KEY: str = "change-me-32-byte-key-in-prod!!"
 
+    # Session (required by authlib PKCE state)
+    SESSION_SECRET_KEY: str = "change-me-session-secret"
+
     # CORS
     CORS_ALLOWED_ORIGINS: List[str] = ["http://localhost:5173", "http://localhost:3000"]
 

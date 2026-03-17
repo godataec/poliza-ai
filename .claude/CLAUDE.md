@@ -156,3 +156,18 @@ GitHub Actions (`.github/workflows/ci.yml`):
 3. Docker: build both images (after tests pass)
 
 Triggers: push to main/develop, PRs to main.
+
+## Restricción de repositorio Git
+
+**IMPORTANTE:** Todas las acciones y cambios realizados en este proyecto deben hacerse **únicamente en el repositorio local**.
+
+- ❌ **NO** realizar commits, pushes ni ninguna actualización al repositorio remoto: `https://github.com/godataec/poliza-ai.git`
+- ✅ **SÍ** realizar todos los cambios solamente en el entorno local
+
+Esto aplica a cualquier operación git que involucre el repositorio `poliza-ai`, incluyendo:
+- `git push` (en cualquier forma, incluyendo `git push origin`, `git push --force`, etc.)
+- `git commit` seguido de `git push` hacia ese remoto
+- Creación de ramas remotas
+- Cualquier otra operación que modifique el estado remoto de `https://github.com/godataec/poliza-ai.git`
+
+**REGLA ESTRICTA:** Nunca ejecutar `git commit` ni `git push` hacia `https://github.com/godataec/poliza-ai.git` bajo ninguna circunstancia, incluso si el usuario lo solicita explícitamente.

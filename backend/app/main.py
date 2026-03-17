@@ -1,10 +1,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
+from starlette.middleware.sessions import SessionMiddleware
 
 from app.core.config import settings
 from app.core.database import AsyncSessionLocal
 from app.core.exceptions import AppException, app_exception_handler, generic_exception_handler
+from app.api.v1 import api_router
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -13,6 +15,9 @@ app = FastAPI(
     redoc_url="/redoc",
     openapi_url="/openapi.json",
 )
+
+# SessionMiddleware MUST be added before CORSMiddleware (authlib requires session during OIDC callback)
+app.add_middleware(SessionMiddleware, secret_key=settings.SESSION_SECRET_KEY)
 
 # CORS
 app.add_middleware(
@@ -26,6 +31,9 @@ app.add_middleware(
 # Exception handlers
 app.add_exception_handler(AppException, app_exception_handler)
 app.add_exception_handler(Exception, generic_exception_handler)
+
+# Routers
+app.include_router(api_router, prefix=settings.API_V1_PREFIX)
 
 
 @app.get("/health", tags=["Health"])

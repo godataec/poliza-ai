@@ -512,7 +512,7 @@ El sistema utiliza **OpenID Connect (OIDC)** con **Azure AD / Entra ID** como pr
      └─────────────────────────────────────────────┘
                                                    │
                            POST /api/v1/auth/token ──► Genera JWT interno (HS256, expiración 24h)
-                                                       Claims: email, name, roles, sub (user_id)
+                                                       Claims: email, name, user, roles, sub (user_id)
 ```
 
 **Diferencias clave respecto a SAML:**

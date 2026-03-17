@@ -93,7 +93,7 @@ pytest tests/ -v                                     # T0.7
 
 | ID | Prueba | Tipo | Criterio de Aceptación |
 |----|--------|------|------------------------|
-| T1.1 | Generación de JWT con claims correctos | Unitaria | Token decodificado contiene `sub`, `email`, `roles`, `exp` |
+| T1.1 | Generación de JWT con claims correctos | Unitaria | Token decodificado contiene `sub`, `email`, `user`, `roles`, `exp` |
 | T1.2 | JWT expirado retorna 401 | Unitaria | `decode()` lanza `ExpiredSignatureError`, endpoint retorna `401` |
 | T1.3 | `get_current_user` con token válido retorna el usuario | Unitaria | Usuario retornado con email y roles correctos |
 | T1.4 | `require_roles("SUPER_ADMIN")` rechaza usuario con rol `REGISTER_USER` | Unitaria | Retorna `403 Forbidden` |

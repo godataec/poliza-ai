@@ -1,12 +1,8 @@
-import uuid
-from datetime import datetime
-
 from app.models.base import BaseModel
 
 
 def test_base_model_has_uuid_pk():
     """T0.7: BaseModel tiene UUID como primary key."""
-    col = BaseModel.__table__.c if hasattr(BaseModel, "__table__") else None
     # Since BaseModel is abstract, we verify its column definitions
     assert "id" in BaseModel.__dict__ or any(
         attr for attr in dir(BaseModel) if attr == "id"

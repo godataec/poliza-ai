@@ -16,7 +16,7 @@
 * **Frontend:** React 18+ (Vite, Tailwind CSS, TanStack Query).
 * **Backend:** FastAPI (Python 3.11+) para operaciones asíncronas de alto rendimiento.
 * [cite_start]**Base de Datos:** SQL Server con SQLAlchemy (ORM) y Alembic para migraciones[cite: 72].
-* [cite_start]**Autenticación:** Integración con Active Directory (SAML 2.0) y JWT para el manejo de sesiones[cite: 59].
+* **Autenticación:** Integración con Azure AD / Entra ID mediante OIDC (OpenID Connect — Authorization Code + PKCE) y JWT (HS256) para el manejo de sesiones.
 
 ---
 
@@ -36,9 +36,9 @@ El sistema soportará los siguientes perfiles con control de acceso basado en ro
 ## 3. Requisitos Funcionales: Módulo de Pólizas
 
 ### RF1: Autenticación de Usuarios
-* [cite_start]El sistema verificará las credenciales contra el Active Directory del Banco Internacional[cite: 114].
+* El sistema autenticará a los usuarios mediante el flujo OIDC (Authorization Code + PKCE) delegando la verificación de identidad a Azure AD / Entra ID del Banco Internacional.
 * [cite_start]Si las credenciales no coinciden, se utilizará un inicio de sesión local gestionado por el Super Administrador[cite: 116].
-* [cite_start]Se implementará autenticación multifactor (MFA/TOTP) para añadir una capa adicional de seguridad[cite: 118].
+* La autenticación multifactor (MFA) es gestionada nativamente por Azure AD / Entra ID; no se implementa TOTP local en la aplicación.
 
 ### RF2: Gestión de Usuarios
 * [cite_start]El Super Administrador podrá crear, editar, visualizar y desactivar (soft-delete) usuarios[cite: 130, 150].
@@ -95,7 +95,7 @@ El sistema soportará los siguientes perfiles con control de acceso basado en ro
 * [cite_start]El sistema será desplegado en contenedores para manejar aumentos en la carga de trabajo sin degradación del rendimiento[cite: 403, 595].
 
 ### 5.2. Seguridad y Auditoría
-* Integración con Active Directory y validación mediante tokens JWT.
+* Integración con Azure AD / Entra ID (OIDC) y validación de peticiones API mediante tokens JWT (HS256).
 * [cite_start]El sistema manejará logs de seguridad para registrar todas las acciones (creación, edición, eliminación) de cada usuario[cite: 77, 601].
 * [cite_start]Se registrará automáticamente la fecha y hora de modificación de cada registro[cite: 588].
 * [cite_start]El sistema exigirá el registro de un motivo de justificación cada vez que un usuario descargue información[cite: 392, 607].

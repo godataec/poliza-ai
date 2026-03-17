@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 
 from app.models.base import Base
+import app.models  # noqa: F401 — registers all models with Base.metadata
 from app.core.config import settings
 
 config = context.config
@@ -16,7 +17,9 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+# async_engine_from_config requires aioodbc (async driver); pyodbc is sync-only
+_async_url = settings.DATABASE_URL.replace("mssql+pyodbc", "mssql+aioodbc")
+config.set_main_option("sqlalchemy.url", _async_url)
 
 
 def run_migrations_offline() -> None:

@@ -42,10 +42,10 @@ services:
       - mssql_data:/var/opt/mssql
     healthcheck:
       test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "StrongPass123!" -C -Q "SELECT 1" -b -o /dev/null
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
     restart: unless-stopped
 
   redis:
@@ -63,7 +63,6 @@ services:
     restart: unless-stopped
 
   celery-worker:
-    build: ./backend
     image: sps-bi-api:latest
     container_name: sps-bi-celery-worker
     command: celery -A app.tasks.celery_app worker --loglevel=info
@@ -74,10 +73,10 @@ services:
     depends_on:
       - redis
       - db
+      - backend
     restart: unless-stopped
 
   celery-beat:
-    build: ./backend
     image: sps-bi-api:latest
     container_name: sps-bi-celery-beat
     command: celery -A app.tasks.celery_app beat --loglevel=info
@@ -87,6 +86,7 @@ services:
       - ./backend:/app
     depends_on:
       - redis
+      - backend
     restart: unless-stopped
 
 volumes:
